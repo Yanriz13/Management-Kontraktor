@@ -8,8 +8,8 @@
     <title>@yield('title', 'Dashboard') — Probis</title>
     <meta name="description" content="Sistem Manajemen Kontraktor Modular & Lisensi Probis">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
@@ -419,6 +419,23 @@
             </div>
         </div>
     </div>
+
+    <!-- Flatpickr JS & Global Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+    <script>
+        function initFlatpickr() {
+            flatpickr('input[type="date"]', {
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "d/m/Y",
+                locale: "id",
+                allowInput: true
+            });
+        }
+        document.addEventListener("DOMContentLoaded", initFlatpickr);
+        window.addEventListener("page-loaded", initFlatpickr);
+    </script>
 
     @stack('scripts')
 </body>

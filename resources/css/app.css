@@ -8,4 +8,218 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Map indigo to a premium construction Orange/Amber */
+    --color-indigo-50: #fff7ed;
+    --color-indigo-100: #ffedd5;
+    --color-indigo-150: #ffebd4;
+    --color-indigo-200: #fed7aa;
+    --color-indigo-250: #ffddb8;
+    --color-indigo-300: #fdba74;
+    --color-indigo-400: #fb923c;
+    --color-indigo-500: #f97316;
+    --color-indigo-600: #ea580c;
+    --color-indigo-650: #d34e09;
+    --color-indigo-700: #c2410c;
+    --color-indigo-800: #9a3412;
+    --color-indigo-900: #7c2d12;
+    --color-indigo-950: #431407;
+
+    /* Map gray to a professional Navy Blue / Slate palette */
+    --color-gray-50: #f8fafc;
+    --color-gray-100: #f1f5f9;
+    --color-gray-200: #e2e8f0;
+    --color-gray-250: #e8eef5;
+    --color-gray-300: #cbd5e1;
+    --color-gray-400: #94a3b8;
+    --color-gray-500: #64748b;
+    --color-gray-600: #475569;
+    --color-gray-700: #334155;
+    --color-gray-800: #1e293b;
+    --color-gray-850: #172033;
+    --color-gray-900: #0f172a;
+    --color-gray-950: #070b13;
 }
+
+@layer base {
+    /* Style input elements globally to reduce harsh contrasts and make them integrate seamlessly */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="search"],
+    select,
+    textarea {
+        background-color: var(--color-gray-50) !important;
+        border-color: var(--color-gray-200) !important;
+        color: var(--color-gray-900) !important;
+        box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.02) !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    
+    .dark input[type="text"],
+    .dark input[type="email"],
+    .dark input[type="password"],
+    .dark input[type="number"],
+    .dark input[type="date"],
+    .dark input[type="datetime-local"],
+    .dark input[type="search"],
+    .dark select,
+    .dark textarea {
+        background-color: var(--color-gray-850) !important;
+        border-color: var(--color-gray-800) !important;
+        color: var(--color-gray-100) !important;
+        box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* Seamless focus states */
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    input[type="datetime-local"]:focus,
+    input[type="search"]:focus,
+    select:focus,
+    textarea:focus {
+        background-color: var(--color-white) !important;
+        border-color: var(--color-indigo-500) !important;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15), inset 0 1px 2px 0 rgba(0, 0, 0, 0.01) !important;
+        outline: none !important;
+    }
+
+    .dark input[type="text"]:focus,
+    .dark input[type="email"]:focus,
+    .dark input[type="password"]:focus,
+    .dark input[type="number"]:focus,
+    .dark input[type="date"]:focus,
+    .dark input[type="datetime-local"]:focus,
+    .dark input[type="search"]:focus,
+    .dark select:focus,
+    .dark textarea:focus {
+        background-color: var(--color-gray-900) !important;
+        border-color: var(--color-indigo-500) !important;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25), inset 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+        outline: none !important;
+    }
+
+    /* WebKit browser date input fixes for text color, height, and year clipping */
+    input[type="date"],
+    input[type="datetime-local"] {
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+    
+    input[type="date"]::-webkit-datetime-edit,
+    input[type="datetime-local"]::-webkit-datetime-edit {
+        display: flex !important;
+        padding: 0 !important;
+        align-items: center !important;
+        color: inherit !important;
+    }
+
+    input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper {
+        display: flex !important;
+        padding: 0 !important;
+        color: inherit !important;
+    }
+
+    input[type="date"]::-webkit-datetime-edit-text,
+    input[type="date"]::-webkit-datetime-edit-month-field,
+    input[type="date"]::-webkit-datetime-edit-day-field,
+    input[type="date"]::-webkit-datetime-edit-year-field,
+    input[type="datetime-local"]::-webkit-datetime-edit-text,
+    input[type="datetime-local"]::-webkit-datetime-edit-month-field,
+    input[type="datetime-local"]::-webkit-datetime-edit-day-field,
+    input[type="datetime-local"]::-webkit-datetime-edit-year-field {
+        color: inherit !important;
+    }
+
+    /* WebKit calendar icon inversion in dark mode */
+    .dark input[type="date"]::-webkit-calendar-picker-indicator,
+    .dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        filter: invert(1) !important;
+    }
+
+    /* Flatpickr Calendar Styling to match Navy & Orange Theme */
+    .flatpickr-calendar {
+        background: var(--color-white) !important;
+        border: 1px solid var(--color-gray-200) !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        border-radius: 12px !important;
+        font-family: inherit !important;
+    }
+    .dark .flatpickr-calendar {
+        background: var(--color-gray-900) !important;
+        border-color: var(--color-gray-800) !important;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3) !important;
+    }
+    .flatpickr-day.selected, 
+    .flatpickr-day.startRange, 
+    .flatpickr-day.endRange, 
+    .flatpickr-day.selected.inRange, 
+    .flatpickr-day.startRange.inRange, 
+    .flatpickr-day.endRange.inRange, 
+    .flatpickr-day.selected:focus, 
+    .flatpickr-day.startRange:focus, 
+    .flatpickr-day.endRange:focus, 
+    .flatpickr-day.selected:hover, 
+    .flatpickr-day.startRange:hover, 
+    .flatpickr-day.endRange:hover, 
+    .flatpickr-day.prevMonthDay.selected, 
+    .flatpickr-day.nextMonthDay.selected {
+        background: var(--color-indigo-650) !important; /* Accent primary orange */
+        border-color: var(--color-indigo-650) !important;
+        color: var(--color-white) !important;
+    }
+    .flatpickr-day.today {
+        border-color: var(--color-indigo-500) !important;
+    }
+    .flatpickr-day.today:hover {
+        background: var(--color-indigo-100) !important;
+        color: var(--color-indigo-900) !important;
+    }
+    .dark .flatpickr-day.today:hover {
+        background: var(--color-indigo-950) !important;
+        color: var(--color-indigo-100) !important;
+    }
+    .flatpickr-current-month .flatpickr-monthDropdown-months {
+        background: inherit !important;
+    }
+    .flatpickr-day {
+        color: var(--color-gray-700) !important;
+        border-radius: 8px !important;
+    }
+    .dark .flatpickr-day {
+        color: var(--color-gray-200) !important;
+    }
+    .flatpickr-day:hover {
+        background: var(--color-gray-100) !important;
+    }
+    .dark .flatpickr-day:hover {
+        background: var(--color-gray-800) !important;
+    }
+    .flatpickr-weekday {
+        color: var(--color-gray-400) !important;
+    }
+    .flatpickr-months .flatpickr-prev-month, 
+    .flatpickr-months .flatpickr-next-month {
+        color: var(--color-gray-600) !important;
+        fill: var(--color-gray-600) !important;
+    }
+    .dark .flatpickr-months .flatpickr-prev-month, 
+    .dark .flatpickr-months .flatpickr-next-month {
+        color: var(--color-gray-300) !important;
+        fill: var(--color-gray-300) !important;
+    }
+    .flatpickr-current-month {
+        color: var(--color-gray-800) !important;
+    }
+    .dark .flatpickr-current-month {
+        color: var(--color-gray-100) !important;
+    }
+}
+
